@@ -1,5 +1,9 @@
 # Human TODO — BrisJS migration cloud wiring (Phase 4 + cutover)
 
+> ⛔ **On hold (2026-12-01):** Strapi Cloud's free plan no longer exists, and the review found
+> integration defects that must be fixed first. Start with `docs/REVIEW_2026-12.md` — the
+> first human task is answering its Open Questions R-1–R-3 so ADR-007 can be decided.
+
 > **Status:** the entire **agent-buildable** scope is done, committed, and CI-green on branch
 > `new-modern-refactor-astro-strapi-netlify`. What remains needs accounts, secrets, and DNS —
 > things an agent must not do. This is the checklist to take it live. See

@@ -82,7 +82,7 @@ decides automated sync is worth the maintenance over manual entry.
 | # | Question | Owner | Resolution |
 |---|----------|-------|------------|
 | 1 | Meetup **GraphQL API** vs **scraping** the public events pages — which is viable given auth/Pro requirements and ToS? | — | — |
-| 2 | Does BrisJS have (or can get) Meetup organizer API access / a Pro account for the GraphQL API? | — | — |
+| 2 | Does BrisJS have (or can get) Meetup organizer API access / a Pro account for the GraphQL API? | Kevin | Research 2026-12-01: only members with an **active Meetup Pro subscription** can create OAuth clients, and access is revoked if Pro lapses (REVIEW R-19). Still need: does BrisJS hold Pro? |
 | 3 | One-time historical **backfill** only, or **ongoing sync** too (FR-05)? Ties to feature 001 Open Q3 | — | — |
 | 4 | How far back does Meetup's BrisJS history go, and how much predates the website's data? | — | — |
 | 5 | How much per-talk detail is extractable from event descriptions vs needing manual entry? | — | — |

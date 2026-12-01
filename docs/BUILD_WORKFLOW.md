@@ -7,7 +7,15 @@
 > `docs/`, the **task board statuses are mutable working state**: every session updates them
 > as gates pass. The phases/protocol text itself changes only by decision.
 
-## ⛔ Build boundary reached (2026-06-13)
+## ⚠️ Review update (2026-12-01) — Phase R inserted before Phase 4
+
+`docs/REVIEW_2026-12.md` found that the "complete" status below was overstated: the
+end-to-end Verification section was never run, and the web data layer does not work against
+the real Strapi 5 API (R-02–R-05). Strapi Cloud's free plan has also been removed (R-01), so
+Phase 4 is re-blocked on **ADR-007**. Work **Phase R** first; it is ordered so the decision
+(R0) comes before anything that depends on which CMS we keep.
+
+## ⛔ Build boundary reached (2026-06-13) — superseded by the review note above
 
 All **agent-owned** tasks (T0.1–T3.1) are **done** and CI-green. The remaining tasks
 (H4.1–H4.5, T5.1) are **blocked on human-only prerequisites** — creating the Strapi Cloud and
@@ -94,7 +102,24 @@ Statuses: `todo` · `in-progress` · `blocked` · `done`
 |----|------|------|-----------|------|--------|-------|
 | T3.1 | `netlify.toml` (`base = "web"`), legacy redirects, `#talk-<id>` client shim using a build-generated `legacyId → slug` map | 004 P-01 + shim from P-02 | T2.2 | 004 TC-06; local build green; shim unit-tested | done | agent |
 
-### Phase 4 — Cloud wiring (human checkpoint)
+### Phase R — Review remediation (from `docs/REVIEW_2026-12.md`)
+
+| ID | Task | Refs | Depends on | Gate | Status | Owner |
+|----|------|------|-----------|------|--------|-------|
+| R0 | Answer review Open Qs R-1–R-3 (Netlify plan, editors' GitHub accounts, budget) and accept/amend **ADR-007** | REVIEW, ADR-007 | — | ADR-007 Accepted | todo | human |
+| R1 | Node 24 everywhere: CI, `netlify.toml`, `engines`, root `.nvmrc` | R-07 | — | CI green on Node 24 | todo | agent |
+| R2 | Dependabot/Renovate (grouped, monthly); clear `npm audit` prod findings | R-10 | — | config merged; audit clean or triaged | todo | agent |
+| R3 | `404.astro`, `robots.txt`, sitemap; drop the bogus `/talk-single` redirect | R-11, R-18 | — | pages build; sitemap lists all routes | todo | agent |
+| R4 | Markdown → sanitized HTML for every rich-text field; fixtures use real Markdown | R-04 | — | no raw `##`/`**` in `dist/` (test) | todo | agent |
+| R5 | Data fixes: no fake "Unknown Speaker"; record jobs/talk-requests decision (start empty) | R-12, R-13 | R0 | importer/content re-run; 14 talks show "to be announced" | todo | agent |
+| R6a | **If ADR-007 = C (git CMS):** convert legacy data to content files in `web/src/content/`, move pages onto content collections (`glob()` loader), add Sveltia CMS config, retire `cms/` | ADR-007, R-14 | R0 | build renders all 227 talks from files; CMS edit → PR → deploy preview | todo | agent |
+| R6b | **If ADR-007 = A/B (Strapi):** v5 flat mappers + pagination + cold-start retry; real-API-generated fixtures | R-02, R-03, R-08 | R0 | contract test (R7) green | todo | agent |
+| R7 | Contract test in CI: build `web/` against the real content source (seeded `cms/` for A/B, repo files for C); assert 227 talk pages, no raw Markdown | R-05 | R6a or R6b | CI job green | todo | agent |
+| R8 | Backups: scheduled export Action (A/B only — git already covers C) | R-09 | R6b | first scheduled run succeeds | todo | agent |
+| R9 | Rewrite `SETUP_GUIDE.md` + Phase 4 for the chosen option; deploy-budget rules if Netlify is credit-based | R-06 | R0, R7 | guide reviewed | todo | agent |
+| R10 | Astro 7 upgrade (after R4/R6) | R-15 | R7 | gates green on Astro 7 | todo | agent |
+
+### Phase 4 — Cloud wiring (human checkpoint) — re-scoped by ADR-007 (see R9)
 
 | ID | Task | Refs | Depends on | Gate | Status | Owner |
 |----|------|------|-----------|------|--------|-------|

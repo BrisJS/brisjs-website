@@ -80,7 +80,11 @@ Any API tokens must stay server-side / out of the frontend bundle. Recorded agai
 
 - Request/response bodies are `application/json`
 - Timestamps use ISO 8601: `YYYY-MM-DDThh:mm:ssZ`
-- Strapi default REST shape: `{ data, meta }` with entries carrying `id` + `attributes`
+- Strapi **5** REST shape is **flat**: `{ data, meta }` where each entry carries its fields
+  directly plus `id` and `documentId` — there is **no `attributes` wrapper**, and populated
+  relations are plain objects/arrays (verified against our local Strapi 5.48, REVIEW R-02).
+- Lists paginate: default `pageSize` 25, max 100 — page through `meta.pagination.pageCount`.
+- `richtext` fields are **Markdown** strings and must be rendered + sanitized (REVIEW R-04).
 
 ### Endpoints
 

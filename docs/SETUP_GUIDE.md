@@ -1,5 +1,15 @@
 # BrisJS — Cloud Setup Guide (step by step)
 
+> ⛔ **STOP — do not follow this guide yet (2026-12-01 review).**
+> - **Strapi Cloud no longer has a free plan** (removed 2026-07-01; free projects deleted
+>   2026-09-01). Step 1 below would put you on Starter at $35/mo. Where content lives is being
+>   re-decided in **ADR-007** — see `docs/REVIEW_2026-12.md`.
+> - **Netlify:** do **not** switch the BrisJS team to a credit-based plan if offered — it's
+>   irreversible, and on credit plans running out of credits pauses every site on the account.
+> - Known code defects (REVIEW R-02–R-05) must be fixed before any cloud build.
+>
+> This guide will be rewritten once ADR-007 is accepted.
+
 > Companion to `docs/HUMAN_TODO.md`. This walks you through the cloud wiring click-by-click.
 > Do the steps **in order** — later steps need values you copy in earlier ones.
 > Branch to use throughout: **`new-modern-refactor-astro-strapi-netlify`** (keeps the live

@@ -237,4 +237,43 @@ Adopt a simple monorepo layout on the migration branch:
 
 ---
 
+## ADR-007: Re-decide where content lives after Strapi Cloud's free plan was removed
+
+**Date:** 2026-12-01
+**Status:** Proposed (will supersede ADR-002 and the Strapi half of ADR-005 once accepted)
+
+### Context
+
+ADR-002 chose Strapi Cloud's **free plan** to get a hosted editing UI at $0. Strapi removed that
+plan for new signups on 2026-07-01 and deleted existing free projects on 2026-09-01. The
+cheapest plan is now Starter at $35/mo ($29/mo annually), which sleeps when idle and has no
+backups. Separately, Netlify's credit-based plans charge 15 credits per production deploy and
+pause every site on the account when credits run out (legacy accounts are exempt). Full
+evidence: `docs/REVIEW_2026-12.md` (R-01, R-06).
+
+### Decision
+
+**Proposed: Option C — a git-based CMS (Sveltia CMS, Decap-compatible; Decap as the stable
+fallback) writing Markdown/JSON into Astro content collections in this repo.** Strapi (Cloud
+Starter or self-hosted) remains the documented upgrade path if editors need a non-GitHub
+admin UI later. Awaiting team input on `REVIEW_2026-12.md` Open Questions R-1–R-3.
+
+### Alternatives Considered
+
+| Alternative | Reason not proposed |
+| ----------- | ------------------- |
+| A. Strapi Cloud Starter ($35/mo) | Recurring cost for a volunteer meetup; still sleeps when idle and has no backups |
+| B. Self-hosted Strapi (≈ €5–20/mo) | Server, database and upgrade upkeep with no one on call |
+| D. Sanity free plan | Same risk class as the one that just failed: a vendor free tier |
+
+### Consequences
+
+- ✅ $0 and no servers; content history, backup and review come from git.
+- ✅ Removes the Strapi integration defects (REVIEW R-02–R-05, R-08, R-09) instead of fixing them.
+- ✅ PR-based editing gives free deploy previews for drafts and fewer production deploys.
+- ⚠️ Editors need GitHub accounts; Sveltia CMS is pre-1.0.
+- ⚠️ `cms/` would be retired; the importer is repurposed to write content files.
+
+---
+
 <!-- New ADRs go below this line, following the same format -->
